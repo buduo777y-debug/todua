@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TODUA</title>
+<style>
+body {font-family: Arial; background:#111; color:white; text-align:center; margin:0;}
+.container {padding:40px 20px;}
+h1 {letter-spacing:5px;}
+input, textarea {
+width:90%; max-width:400px;
+padding:12px; margin:10px 0;
+border-radius:8px; border:none;
+}
+button {
+padding:12px 30px;
+border:none; border-radius:8px;
+background:white; color:black;
+font-weight:bold; cursor:pointer;
+}
+button:hover {background:#ddd;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>TODUA</h1>
+<p>Оставьте заявку и мы вам перезвоним</p>
+
+<input type="text" id="phone" placeholder="Ваш номер телефона">
+<textarea id="product" placeholder="Что хотите купить"></textarea>
+<br>
+<button onclick="sendMessage()">Отправить</button>
+</div>
+
+<script>
+function sendMessage(){
+let phone = document.getElementById("phone").value;
+let product = document.getElementById("product").value;
+
+let token = "8165565967:AAH5I2eQSzjeRe3UQZPnrRWlzMIunVPRoow";
+let chat_id = "1606256568";
+
+let message = `Новая заявка TODUA:%0AТелефон: ${phone}%0AТовар: ${product}`;
+
+fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${message}`)
+.then(response => alert("Заявка отправлена!"));
+}
+</script>
+
+</body>
+</html>
